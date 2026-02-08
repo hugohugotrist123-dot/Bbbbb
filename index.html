@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stolárstvo Osypčák | Kuchyne • Vstavané skrine • Nábytok na mieru</title>
+  <meta name="description" content="Stolárstvo Osypčák – nábytok na mieru: kuchyne, vstavané skrine, obývačkové steny. Michalovce a okolie, Košický a Prešovský kraj." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <style>
+    :root{
+      --bg:#0b0f1a; --card:#0f1b2f; --text:#eaf0ff; --muted:#aeb9de;
+      --accent:#7dd3fc; --accent2:#34d399; --line:rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px; --max: 1120px;
+      --pad: clamp(16px, 4vw, 40px);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(125,211,252,.22), transparent 60%),
+        radial-gradient(900px 600px at 85% 25%, rgba(52,211,153,.18), transparent 55%),
+        linear-gradient(180deg, #070a12, var(--bg));
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding: var(--pad);}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:16px 0;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 30px rgba(125,211,252,.22);
+    }
+    .links{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .links a{
+      padding:10px 12px; border-radius:12px; color:var(--muted);
+      border:1px solid transparent;
+    }
+    .links a:hover{border-color:var(--line); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding:12px 14px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#06111a; font-weight:800; border:0; cursor:pointer;
+      box-shadow: 0 14px 35px rgba(125,211,252,.18);
+      transition: transform .15s ease, filter .15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); filter:saturate(1.05)}
+    .btn.secondary{
+      background: transparent; color:var(--text);
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .card{
+      background: rgba(15,27,47,.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.15fr .85fr;
+      gap: clamp(16px, 4vw, 36px);
+      align-items:stretch;
+      padding: 22px 0 8px;
+    }
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr} }
+    .hero-left{padding: clamp(18px, 4vw, 34px)}
+    h1{
+      margin:0 0 12px;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin: 0 0 18px; color:var(--muted);
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height:1.6;
+    }
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+    .hero-right{display:flex; flex-direction:column; min-height:100%;}
+    .hero-right .top{
+      padding: 18px; border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .badge{font-size:12px; color:var(--muted)}
+    .hero-right .content{padding:18px}
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .stat{
+      padding:14px; border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--line);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:12px}
+    .sectionTitle{
+      margin: 26px 0 12px;
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .sectionTitle h2{margin:0; font-size: 22px}
+    .sectionTitle p{margin:0; color:var(--muted)}
+    .cards3{
+      display:grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 980px){ .cards3{grid-template-columns:1fr 1fr} }
+    @media (max-width: 640px){ .cards3{grid-template-columns:1fr} }
+    .feature{padding:18px}
+    .feature h3{margin:0 0 8px; font-size:18px}
+    .feature p{margin:0; color:var(--muted); line-height:1.6}
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .ph{
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(900px 300px at 20% 0%, rgba(125,211,252,.15), transparent 45%),
+        radial-gradient(900px 300px at 80% 0%, rgba(52,211,153,.12), transparent 55%),
+        rgba(255,255,255,.04);
+      overflow:hidden;
+      position:relative;
+      min-height: 150px;
+      cursor:pointer;
+    }
+    .ph img{width:100%; height:100%; object-fit:cover; display:block}
+    .ph span{
+      position:absolute; left:12px; bottom:12px;
+      background: rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.12);
+      padding:8px 10px; border-radius: 999px;
+      font-size: 12px; color: var(--text);
+      backdrop-filter: blur(8px);
+    }
+    .col6{grid-column: span 6;}
+    .col4{grid-column: span 4;}
+    .col8{grid-column: span 8;}
+    @media (max-width: 900px){
+      .col6,.col4,.col8{grid-column: span 12;}
+    }
+
+    .contact{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:stretch;
+      margin-top: 14px;
+    }
+    @media (max-width: 860px){ .contact{grid-template-columns:1fr} }
+
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%; padding:12px 12px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .muted{color:var(--muted)}
+    footer{
+      margin-top: 26px;
+      padding: 18px 0 30px;
+      color: var(--muted);
+      font-size: 13px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      border-top: 1px solid var(--line);
+    }
+    .toast{
+      position: fixed; left: 50%; bottom: 18px;
+      transform: translateX(-50%);
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(15,27,47,.92);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      display:none;
+      max-width: min(520px, calc(100% - 24px));
+      z-index: 10;
+    }
+    .modal{
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.70);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 20;
+    }
+    .modal .box{
+      width: min(980px, 100%);
+      border-radius: 20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.35);
+    }
+    .modal img{width:100%; height:auto; display:block}
+    .modal .bar{
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 10px 12px;
+      background: rgba(15,27,47,.92);
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+    .xbtn{
+      background: transparent; border:1px solid rgba(255,255,255,.16);
+      color: var(--text); padding: 8px 10px; border-radius: 12px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>Stolárstvo Osypčák</div>
+      </div>
+
+      <div class="links">
+        <a href="#sluzby">Služby</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#postup">Postup</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="https://instagram.com/stolarstvo_osipcak" target="_blank" rel="noreferrer">IG: @stolarstvo_osipcak</a>
+      </div>
+
+      <a class="btn" href="#kontakt">Chcem cenovú ponuku</a>
+    </div>
+
+    <div class="hero">
+      <div class="card hero-left">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px">
+          <span class="chip">📍 Michalovce</span>
+          <span class="chip">Košický + Prešovský kraj</span>
+          <span class="chip">Nábytok na mieru</span>
+        </div>
+
+        <h1>Kuchyne, skrine a nábytok na mieru – čistá robota a detail.</h1>
+        <p class="sub">
+          Robíme kuchynské linky, vstavané skrine, obývačkové steny a atypický nábytok.
+          Zameranie, návrh, výroba a montáž. Píš/volaj – pošleš fotku a rozmer, povieme ti cenu a termín.
+        </p>
+
+        <div class="cta">
+          <a class="btn" id="callBtn" href="tel:+421900000000">📞 Zavolať</a>
+          <a class="btn secondary" id="waBtn" href="#" target="_blank" rel="noreferrer">💬 WhatsApp</a>
+          <a class="btn secondary" href="#galeria">Pozrieť realizácie</a>
+        </div>
+
+        <p class="muted" style="margin-top:14px;font-size:13px">
+          ⚠️ DOPLŇ: hore v kóde zmeň telefón a email (hľadaj <b>+421900000000</b> a <b>tvoj@email.sk</b>).
+        </p>
+      </div>
+
+      <div class="card hero-right">
+        <div class="top">
+          <div>
+            <b>Rýchly prehľad</b><br />
+            <span class="badge">zameranie → návrh → výroba → montáž</span>
+          </div>
+          <button class="btn secondary" id="copyBtn" type="button">Skopírovať kontakt</button>
+        </div>
+
+        <div class="content">
+          <div class="grid2">
+            <div class="stat"><b>Kuchyne</b><span>moderné / minimal / drevodekor</span></div>
+            <div class="stat"><b>Vstavané skrine</b><span>po strop, šikminy, LED</span></div>
+            <div class="stat"><b>Obývačky</b><span>TV steny, lamely, police</span></div>
+            <div class="stat"><b>Montáž</b><span>precízne lícovanie, detaily</span></div>
+          </div>
+
+          <p class="muted" style="margin-top:12px">
+            Realizácie nájdeš aj na Instagrame: <b>@stolarstvo_osipcak</b>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="sluzby" class="sectionTitle">
+      <h2>Služby</h2>
+      <p>Michalovce • Košice • Prešov a okolie</p>
+    </div>
+
+    <div class="cards3">
+      <div class="card feature">
+        <h3>Kuchynské linky</h3>
+        <p>Na mieru, vrátane spotrebičov, pracovnej dosky, zásteny a montáže. Minimal škáry, čisté línie.</p>
+      </div>
+      <div class="card feature">
+        <h3>Vstavané skrine</h3>
+        <p>Po strop, šikminy, posuvné aj otváracie dvere. Vnútro podľa toho čo potrebuješ (vešiaky, zásuvky, police).</p>
+      </div>
+      <div class="card feature">
+        <h3>Obývačky & atyp</h3>
+        <p>TV steny, lamelové steny, police, botníky, komody, pracovné kúty. Dizajn, detail, funkčnosť.</p>
+      </div>
+    </div>
+
+    <div id="galeria" class="sectionTitle">
+      <h2>Galéria realizácií</h2>
+      <p>Klikni na fotku – otvorí sa na celú obrazovku</p>
+    </div>
+
+    <!--
+      DOPLŇ FOTKY:
+      - vytvor priečinok web/img/
+      - ulož fotky ako 1.jpg, 2.jpg, 3.jpg, 4.jpg, 5.jpg
+      - môžeš zmeniť popisy v <span>
+    -->
+    <div class="gallery">
+      <div class="ph col8" data-src="img/1.jpg"><img src="img/1.jpg" alt="Kuchyňa na mieru" onerror="this.remove(); this.parentElement.classList.add('noimg');"><span>Kuchyňa na mieru</span></div>
+      <div class="ph col4" data-src="img/2.jpg"><img src="img/2.jpg" alt="Obývačková stena" onerror="this.remove(); this.parentElement.classList.add('noimg');"><span>Obývačka / TV stena</span></div>
+      <div class="ph col4" data-src="img/3.jpg"><img src="img/3.jpg" alt="Vstavaná skriňa" onerror="this.remove(); this.parentElement.classList.add('noimg');"><span>Vstavaná skriňa</span></div>
+      <div class="ph col4" data-src="img/4.jpg"><img src="img/4.jpg" alt="Detail" onerror="this.remove(); this.parentElement.classList.add('noimg');"><span>Detail / lícovanie</span></div>
+      <div class="ph col4" data-src="img/5.jpg"><img src="img/5.jpg" alt="Kuchyňa detail" onerror="this.remove(); this.parentElement.classList.add('noimg');"><span>Pracovná doska & zástena</span></div>
+    </div>
+
+    <div id="postup" class="sectionTitle">
+      <h2>Ako to prebieha</h2>
+      <p>Jednoducho, rýchlo, bez chaosu</p>
+    </div>
+
+    <div class="cards3">
+      <div class="card feature">
+        <h3>1) Dopyt</h3>
+        <p>Pošli rozmery + fotku priestoru (alebo pôdorys). Povieme orientačný rozpočet.</p>
+      </div>
+      <div class="card feature">
+        <h3>2) Zameranie a návrh</h3>
+        <p>Dohodneme termín, zameriame, navrhneme riešenie a materiály.</p>
+      </div>
+      <div class="card feature">
+        <h3>3) Výroba a montáž</h3>
+        <p>Vyrobíme, dovezieme a namontujeme. Všetko zarovnané, detaily čisté.</p>
+      </div>
+    </div>
+
+    <div class="sectionTitle">
+      <h2>Referencie</h2>
+      <p>krátke hodnotenia (môžeme doplniť reálne od zákazníkov)</p>
+    </div>
+
+    <div class="cards3">
+      <div class="card feature">
+        <h3>⭐️⭐️⭐️⭐️⭐️</h3>
+        <p>„Precízna robota, detailne spravené, termín dodržaný.“</p>
+      </div>
+      <div class="card feature">
+        <h3>⭐️⭐️⭐️⭐️⭐️</h3>
+        <p>„Čistota pri montáži, komunikácia top, odporúčam.“</p>
+      </div>
+      <div class="card feature">
+        <h3>⭐️⭐️⭐️⭐️⭐️</h3>
+        <p>„Kuchyňa vyzerá luxusne, všetko sedí na milimeter.“</p>
+      </div>
+    </div>
+
+    <div id="kontakt" class="sectionTitle">
+      <h2>Kontakt</h2>
+      <p>napíš nám a pošleme ponuku</p>
+    </div>
+
+    <div class="contact">
+      <div class="card feature">
+        <h3>Stolárstvo Osypčák</h3>
+        <p class="muted" style="margin:0 0 10px">Michalovce • Košický a Prešovský kraj</p>
+
+        <p style="margin:10px 0 0">📞 Telefón: <b id="phoneTxt">+421 900 000 000</b></p>
+        <p style="margin:10px 0 0">📧 Email: <b id="mailTxt">tvoj@email.sk</b></p>
+        <p style="margin:10px 0 0">📸 Instagram: <b>@stolarstvo_osipcak</b></p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px">
+          <a class="btn" id="callBtn2" href="tel:+421900000000">Zavolať</a>
+          <a class="btn secondary" href="https://instagram.com/stolarstvo_osipcak" target="_blank" rel="noreferrer">Otvoriť Instagram</a>
+        </div>
+
+        <p class="muted" style="margin-top:12px; font-size:12px">
+          Tip: Najrýchlejšie vybavíme dopyt, keď pošleš rozmer + fotku + čo presne chceš (kuchyňa/skriňa/TV stena).
+        </p>
+      </div>
+
+      <div class="card feature">
+        <h3>Rýchly dopyt</h3>
+        <p class="muted" style="margin:0 0 12px">
+          Formulár otvorí tvoj email (bez databázy). Stačí kliknúť „Odoslať“.
+        </p>
+
+        <form id="contactForm">
+          <input name="name" placeholder="Meno" required />
+          <input name="phone" placeholder="Telefón" required />
+          <textarea name="message" placeholder="Čo potrebuješ? (typ, rozmery, mesto, termín)" required></textarea>
+          <button class="btn" type="submit">Odoslať dopyt</button>
+          <div class="muted" style="font-size:12px">
+            Po odoslaní sa otvorí email – len potvrdíš odoslanie.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <div>© <span id="year"></span> Stolárstvo Osypčák</div>
+      <div class="muted">Michalovce • Košický/Prešovský kraj</div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="box">
+      <img id="modalImg" alt="Náhľad" />
+      <div class="bar">
+        <span class="muted" id="modalCap">Náhľad</span>
+        <button class="xbtn" id="closeModal" type="button">Zavrieť ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === Nastavenia (DOPLŇ) ===
+    const CONTACT = {
+      phone: "+421900000000",  // sem daj svoje číslo bez medzier (kvôli tel:/whatsapp)
+      phonePretty: "+421 900 000 000",
+      email: "tvoj@email.sk",
+      whatsappMessage: "Ahoj, mám záujem o nábytok na mieru. Posielam rozmery a fotku:"
+    };
+
+    // Helpers
+    const toast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> el.style.display = "none", 2200);
+    };
+
+    // Fill year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Fill contact text
+    document.getElementById("phoneTxt").textContent = CONTACT.phonePretty;
+    document.getElementById("mailTxt").textContent = CONTACT.email;
+
+    // Update tel links
+    const telHref = "tel:" + CONTACT.phone;
+    document.getElementById("callBtn").href = telHref;
+    document.getElementById("callBtn2").href = telHref;
+
+    // WhatsApp link
+    const wa = "https://wa.me/" + CONTACT.phone.replace(/\+/g,"") + "?text=" + encodeURIComponent(CONTACT.whatsappMessage);
+    const waBtn = document.getElementById("waBtn");
+    waBtn.href = wa;
+
+    // Copy contact
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = `Stolárstvo Osypčák | Tel: ${CONTACT.phonePretty} | Email: ${CONTACT.email} | IG: @stolarstvo_osipcak`;
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("Kontakt skopírovaný ✅");
+      }catch(e){
+        toast("Nepodarilo sa skopírovať. Skús ručne.");
+      }
+    });
+
+    // Contact form -> mailto
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = data.get("name").trim();
+      const phone = data.get("phone").trim();
+      const message = data.get("message").trim();
+
+      const subject = encodeURIComponent("Dopyt – Stolárstvo Osypčák");
+      const body = encodeURIComponent(
+        `Meno: ${name}\nTelefón: ${phone}\n\nSpráva:\n${message}\n\n(odoslané z webu)`
+      );
+
+      window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+      toast("Otvoril som email – stačí odoslať 📩");
+      e.target.reset();
+    });
+
+    // Simple gallery modal
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCap = document.getElementById("modalCap");
+
+    document.querySelectorAll(".ph").forEach(card => {
+      card.addEventListener("click", () => {
+        const src = card.getAttribute("data-src");
+        const cap = (card.querySelector("span")?.textContent || "Náhľad").trim();
+        modalImg.src = src;
+        modalCap.textContent = cap;
+        modal.style.display = "flex";
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    const close = () => {
+      modal.style.display = "none";
+      modal.setAttribute("aria-hidden", "true");
+      modalImg.src = "";
+    };
+
+    document.getElementById("closeModal").addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if(e.target === modal) close(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+  </script>
+</body>
+</html>
